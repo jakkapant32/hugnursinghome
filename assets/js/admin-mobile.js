@@ -51,4 +51,45 @@ document.addEventListener('DOMContentLoaded', function () {
   window.addEventListener('resize', function () {
     if (!isMobileNav()) closeNav();
   });
+
+  var userMenu = document.getElementById('admin-user-menu');
+  var userTrigger = document.getElementById('admin-user-trigger');
+  var userPanel = document.getElementById('admin-user-panel');
+
+  function closeUserMenu() {
+    if (!userMenu || !userTrigger || !userPanel) return;
+    userMenu.classList.remove('is-open');
+    userTrigger.setAttribute('aria-expanded', 'false');
+    userPanel.hidden = true;
+  }
+
+  function openUserMenu() {
+    if (!userMenu || !userTrigger || !userPanel) return;
+    userMenu.classList.add('is-open');
+    userTrigger.setAttribute('aria-expanded', 'true');
+    userPanel.hidden = false;
+  }
+
+  if (userTrigger && userPanel && userMenu) {
+    userTrigger.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (userMenu.classList.contains('is-open')) {
+        closeUserMenu();
+      } else {
+        openUserMenu();
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!userMenu.contains(e.target)) {
+        closeUserMenu();
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeUserMenu();
+      }
+    });
+  }
 });

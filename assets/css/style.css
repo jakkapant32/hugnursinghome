@@ -955,6 +955,48 @@ section.section { padding: 72px 0; }
   margin-bottom: 14px;
 }
 
+.password-input-wrap {
+  position: relative;
+}
+
+.password-input-wrap input {
+  padding-right: 44px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.password-toggle-btn:hover {
+  color: var(--green-700);
+  background: var(--green-100);
+}
+
+.password-toggle-btn:focus-visible {
+  outline: 2px solid var(--green-600);
+  outline-offset: 1px;
+}
+
+.password-toggle-hide[hidden],
+.password-toggle-show[hidden] {
+  display: none !important;
+}
+
 /* ---------- Display prefs dropdown (มุมขวา) ---------- */
 .nav-menu-dropdown {
   position: relative;

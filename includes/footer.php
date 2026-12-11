@@ -59,6 +59,7 @@ $phoneTel = hug_phone_tel($site['contact_phone']);
   <?= hug_line_icon(32) ?>
 </a>
 <script src="/assets/js/prefs.js"></script>
+<script src="/assets/js/password-toggle.js"></script>
 <script src="/assets/js/main.js"></script>
 </body>
 </html>

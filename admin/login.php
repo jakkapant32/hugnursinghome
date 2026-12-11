@@ -67,12 +67,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       </div>
       <div class="form-field">
         <label for="password">รหัสผ่าน</label>
-        <input type="password" id="password" name="password" required autocomplete="current-password">
+        <?php
+        require_once __DIR__ . '/../includes/icons.php';
+        require_once __DIR__ . '/../includes/password_field.php';
+        hug_password_field('password', 'password', [
+            'required' => true,
+            'autocomplete' => 'current-password',
+        ]);
+        ?>
       </div>
       <button type="submit" class="btn btn-primary">เข้าสู่ระบบ</button>
     </form>
 
   </div>
 </div>
+<script src="/assets/js/password-toggle.js"></script>
 </body>
 </html>

@@ -138,8 +138,35 @@ h1, h2, h3, h4 { font-family: var(--font-display); margin: 0 0 .4em; color: var(
 .admin-sidebar-backdrop {
   display: none;
 }
-.admin-topbar .who { display: flex; align-items: center; gap: 10px; font-size: .93rem; }
-.admin-topbar .who .avatar {
+.admin-user-menu {
+  position: relative;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.admin-user-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(240px, 46vw);
+  padding: 4px 10px 4px 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.admin-user-trigger:hover,
+.admin-user-menu.is-open .admin-user-trigger {
+  border-color: var(--green-600);
+  background: var(--green-100);
+}
+
+.admin-user-trigger .avatar {
   width: 34px;
   height: 34px;
   border-radius: 50%;
@@ -147,10 +174,77 @@ h1, h2, h3, h4 { font-family: var(--font-display); margin: 0 0 .4em; color: var(
   color: var(--green-700);
   display: grid;
   place-items: center;
+  flex-shrink: 0;
 }
 
-.admin-topbar .who .avatar svg {
+.admin-user-menu.is-open .admin-user-trigger .avatar {
+  background: var(--white);
+}
+
+.admin-user-trigger .avatar svg {
   display: block;
+}
+
+.admin-user-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.admin-user-chevron {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--muted);
+  transition: transform 0.2s ease;
+}
+
+.admin-user-menu.is-open .admin-user-chevron {
+  transform: rotate(180deg);
+  color: var(--green-700);
+}
+
+.admin-user-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 200px;
+  padding: 10px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(15, 49, 36, 0.12);
+  z-index: 120;
+}
+
+.admin-user-panel[hidden] {
+  display: none !important;
+}
+
+.admin-user-panel-name {
+  margin: 0 0 8px;
+  padding: 6px 10px 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--forest-dark);
+  border-bottom: 1px solid var(--line);
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.admin-user-logout {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: var(--rose);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.admin-user-logout:hover {
+  background: var(--rose-100);
 }
 .admin-content { padding: 28px; }
 
@@ -411,19 +505,15 @@ table.data-table tr:hover td { background: var(--cream); }
     text-overflow: ellipsis;
   }
 
-  .admin-topbar .who {
-    flex-shrink: 0;
-    font-size: 0.78rem;
-    max-width: 46%;
-    text-align: right;
-    line-height: 1.35;
+  .admin-user-trigger {
+    max-width: min(200px, 40vw);
+    font-size: 0.8rem;
+    gap: 6px;
+    padding-right: 8px;
   }
 
-  .admin-topbar .who span {
-    display: block;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  .admin-user-panel {
+    min-width: 180px;
   }
 
   .admin-content {
@@ -560,6 +650,48 @@ table.data-table tr:hover td { background: var(--cream); }
   outline: none;
   border-color: var(--green-600);
   box-shadow: 0 0 0 2px rgba(27, 158, 111, 0.15);
+}
+
+.password-input-wrap {
+  position: relative;
+}
+
+.password-input-wrap input {
+  padding-right: 44px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.password-toggle-btn:hover {
+  color: var(--green-700);
+  background: var(--green-100);
+}
+
+.password-toggle-btn:focus-visible {
+  outline: 2px solid var(--green-600);
+  outline-offset: 1px;
+}
+
+.password-toggle-hide[hidden],
+.password-toggle-show[hidden] {
+  display: none !important;
 }
 
 .success-text {

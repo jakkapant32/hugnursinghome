@@ -46,7 +46,13 @@ require_once __DIR__ . '/../includes/header.php';
       </div>
       <div class="form-field">
         <label for="password">รหัสผ่าน</label>
-        <input type="password" id="password" name="password" required autocomplete="current-password">
+        <?php
+        require_once __DIR__ . '/../includes/password_field.php';
+        hug_password_field('password', 'password', [
+            'required' => true,
+            'autocomplete' => 'current-password',
+        ]);
+        ?>
       </div>
       <button type="submit" class="btn btn-green btn-lg" style="width:100%;">เข้าสู่ระบบ</button>
     </form>
