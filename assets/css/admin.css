@@ -101,7 +101,42 @@ h1, h2, h3, h4 { font-family: var(--font-display); margin: 0 0 .4em; color: var(
   background: var(--white);
   border-bottom: 1px solid var(--line);
   padding: 16px 28px;
-  display: flex; align-items: center; justify-content: space-between;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.admin-topbar-title {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  font-size: 1.25rem;
+}
+
+.admin-nav-toggle {
+  display: none;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--forest-dark);
+  cursor: pointer;
+  place-items: center;
+  font-size: 0;
+}
+
+.admin-nav-toggle:hover {
+  border-color: var(--green-600);
+  color: var(--green-700);
+}
+
+.admin-sidebar-backdrop {
+  display: none;
 }
 .admin-topbar .who { display: flex; align-items: center; gap: 10px; font-size: .93rem; }
 .admin-topbar .who .avatar {
@@ -314,6 +349,132 @@ table.data-table tr:hover td { background: var(--cream); }
 
 .admin-content form > .form-field:not(.form-grid .form-field) {
   margin-bottom: 14px;
+}
+
+@media (max-width: 900px) {
+  .admin-nav-toggle {
+    display: grid;
+  }
+
+  .admin-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(280px, 88vw);
+    z-index: 300;
+    transform: translateX(-100%);
+    transition: transform 0.22s ease;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.12);
+  }
+
+  body.admin-nav-open {
+    overflow: hidden;
+  }
+
+  body.admin-nav-open .admin-sidebar {
+    transform: translateX(0);
+  }
+
+  .admin-sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 299;
+    background: rgba(15, 49, 36, 0.45);
+    border: 0;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  .admin-sidebar-backdrop[hidden] {
+    display: none !important;
+  }
+
+  .admin-main {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .admin-topbar {
+    padding: 12px 16px;
+    flex-wrap: nowrap;
+  }
+
+  .admin-topbar-title {
+    font-size: 1.05rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .admin-topbar .who {
+    flex-shrink: 0;
+    font-size: 0.78rem;
+    max-width: 46%;
+    text-align: right;
+    line-height: 1.35;
+  }
+
+  .admin-topbar .who span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .admin-content {
+    padding: 16px;
+  }
+
+  .stat-row {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  .panel-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .panel-head .btn {
+    width: auto;
+    max-width: 100%;
+  }
+
+  .admin-content .panel > table.data-table,
+  table.data-table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .login-card {
+    padding: 28px 20px;
+  }
+
+  .login-shell {
+    padding: 16px;
+    align-items: flex-start;
+    padding-top: max(16px, env(safe-area-inset-top));
+  }
+
+  .auth-foot {
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
 }
 
 @media (max-width: 720px) {

@@ -741,31 +741,125 @@ section.section { padding: 72px 0; }
   .gallery-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
+.nav-item-admin-mobile {
+  display: none;
+}
+
 @media (max-width: 760px) {
-  .nav-links {
+  .container,
+  .wrap {
+    padding: 0 16px;
+  }
+
+  .section,
+  section.section {
+    padding: 48px 0;
+  }
+
+  .section-head h2,
+  .sec-head h2 {
+    font-size: 1.45rem;
+    line-height: 1.35;
+  }
+
+  .site-header .nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "brand toggle actions"
+      "menu menu menu";
+    align-items: center;
+    gap: 10px 8px;
+    height: auto;
+    min-height: 64px;
+    padding: 10px 0;
+  }
+
+  .brand {
+    grid-area: brand;
+    min-width: 0;
+    font-size: 17px;
+  }
+
+  .brand-text {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .brand-text small {
     display: none;
-    position: absolute;
-    top: 72px;
-    left: 0;
-    right: 0;
-    background: #fff;
-    flex-direction: column;
-    padding: 16px 20px;
-    border-bottom: 1px solid var(--line);
-    gap: 12px;
+  }
+
+  .nav-toggle {
+    grid-area: toggle;
+    display: grid;
     margin-left: 0;
   }
 
-  .nav-links.show { display: flex; }
-
   .nav-actions {
-    margin-left: auto;
+    grid-area: actions;
+    margin-left: 0;
+    gap: 6px;
   }
 
-  .site-header { position: relative; }
-  .site-header .nav { position: relative; flex-wrap: wrap; height: auto; min-height: 72px; }
+  .nav-actions .btn-green {
+    display: none;
+  }
 
-  .nav-toggle { display: grid; margin-left: 0; }
+  .nav-item-admin-mobile {
+    display: block;
+    margin-top: 4px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+
+  .nav-item-admin-mobile .nav-admin-link {
+    width: 100%;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
+  .nav-links {
+    grid-area: menu;
+    display: none;
+    position: static;
+    flex-direction: column;
+    padding: 4px 0 12px;
+    border-bottom: 1px solid var(--line);
+    gap: 4px;
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 10px 4px;
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+
+  .line-fab {
+    right: 14px;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    width: 52px;
+    height: 52px;
+  }
+
+  .page-banner {
+    padding: 36px 0 28px;
+  }
+
+  .auth-section {
+    padding: 40px 16px 64px;
+  }
+
+  .auth-card {
+    padding: 28px 20px;
+  }
 
   .services-strip,
   .grid-5 { grid-template-columns: 1fr; }
@@ -774,6 +868,12 @@ section.section { padding: 72px 0; }
   .f-grid { grid-template-columns: 1fr; }
 
   .contact-grid { grid-template-columns: 1fr; }
+
+  .nav-menu-panel {
+    right: 0;
+    left: auto;
+    max-width: min(280px, calc(100vw - 24px));
+  }
 }
 
 /* ---------- Auth (login / register หน้าเว็บ) ---------- */

@@ -37,14 +37,17 @@ $lang = hug_current_lang();
       <span class="mark logo-mark"><?= hug_icon('heart', 22) ?></span>
       <span class="brand-text"><?= hug_t('site.brand_name') ?><small><?= hug_t('site.brand_sub') ?></small></span>
     </a>
-    <button type="button" class="nav-toggle" aria-label="เปิดเมนู"><?= hug_icon('menu', 24) ?></button>
-    <ul class="nav-links">
+    <button type="button" class="nav-toggle" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="site-nav-links"><?= hug_icon('menu', 24) ?></button>
+    <ul class="nav-links" id="site-nav-links">
       <li><a href="index.php" class="<?= $active_page === 'home' ? 'active' : '' ?>"><?= hug_t('nav.home') ?></a></li>
       <li><a href="about.php" class="<?= $active_page === 'about' ? 'active' : '' ?>"><?= hug_t('nav.about') ?></a></li>
       <li><a href="services.php" class="<?= $active_page === 'services' ? 'active' : '' ?>"><?= hug_t('nav.services') ?></a></li>
       <li><a href="news.php" class="<?= $active_page === 'news' ? 'active' : '' ?>"><?= hug_t('nav.news') ?></a></li>
       <li><a href="gallery.php" class="<?= $active_page === 'gallery' ? 'active' : '' ?>"><?= hug_t('nav.gallery') ?></a></li>
       <li><a href="contact.php" class="<?= $active_page === 'contact' ? 'active' : '' ?>"><?= hug_t('nav.contact') ?></a></li>
+      <li class="nav-item-admin-mobile">
+        <a href="/admin/login.php" class="btn btn-green nav-admin-link"><?= hug_t('nav.admin_login') ?></a>
+      </li>
     </ul>
     <div class="nav-actions">
       <a href="/admin/login.php" class="btn btn-green"><?= hug_t('nav.admin_login') ?></a>

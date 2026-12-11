@@ -4,7 +4,8 @@ $active = $active ?? '';
 $isAdmin = (($_SESSION['role'] ?? '') === 'admin');
 $navItems = require __DIR__ . '/admin_nav.php';
 ?>
-<aside class="admin-sidebar">
+<div class="admin-sidebar-backdrop" id="admin-sidebar-backdrop" aria-hidden="true" hidden></div>
+<aside class="admin-sidebar" id="admin-sidebar">
   <div class="admin-brand">
     <span class="mark"><?= hug_icon('heart', 20) ?></span>
     Hug Nursing Home
@@ -21,3 +22,4 @@ $navItems = require __DIR__ . '/admin_nav.php';
     <?php endforeach; ?>
   </ul>
 </aside>
+<script src="/assets/js/admin-mobile.js" defer></script>

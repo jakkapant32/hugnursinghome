@@ -4,7 +4,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
   if (toggle && links) {
     toggle.addEventListener('click', function () {
-      links.classList.toggle('show');
+      var open = links.classList.toggle('show');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    links.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        links.classList.remove('show');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
     });
   }
 
