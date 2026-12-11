@@ -35,6 +35,8 @@ function hug_icon(string $name, int $size = 20): string
         'eye' => '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
         'eye-off' => '<path d="M3 3l18 18"/><path d="M10.58 10.58a2 2 0 0 0 2.84 2.84"/><path d="M9.88 5.09A10 10 0 0 1 12 5c6.5 0 10 7 10 7a15.6 15.6 0 0 1-4.07 5.14"/><path d="M6.61 6.61A15.6 15.6 0 0 0 2 12s3.5 7 10 7a10 10 0 0 0 5.39-1.61"/>',
         'chevron-down' => '<path d="M6 9l6 6 6-6"/>',
+        'message' => '<path d="M21 14.5a2.5 2.5 0 0 1-2.5 2.5H8l-4 3V6.5A2.5 2.5 0 0 1 6.5 4h13A2.5 2.5 0 0 1 22 6.5z"/>',
+        'close' => '<path d="M6 6l12 12M18 6 6 18"/>',
     ];
 
     $inner = $paths[$name] ?? $paths['heart'];

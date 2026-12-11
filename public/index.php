@@ -14,6 +14,10 @@ $latestNews = $pdo->query(
 $page_title_key = 'page.home';
 $active_page = 'home';
 require_once __DIR__ . '/../includes/icons.php';
+require_once __DIR__ . '/../includes/site_settings.php';
+require_once __DIR__ . '/../includes/news_cover.php';
+$site = hug_load_site_settings($pdo);
+$primaryPhoneTel = hug_phone_tel($site['contact_phone']);
 require_once __DIR__ . '/../includes/header.php';
 
 $heroImg = '/assets/images/hero-care.jpg';
@@ -74,7 +78,8 @@ $heroImg = '/assets/images/hero-care.jpg';
       <?php foreach ($latestNews as $n): ?>
       <?php $n = hug_localize_news_card($n); ?>
       <a class="card" href="news.php?id=<?= (int)$n['news_id'] ?>">
-        <img src="<?= htmlspecialchars($n['cover_image'] ?: '/assets/images/news-placeholder.jpg') ?>" alt="<?= htmlspecialchars($n['title']) ?>">
+        <img src="<?= htmlspecialchars(hug_news_cover_src($n['cover_image'] ?? '', $n['title'] ?? '')) ?>"
+             alt="<?= htmlspecialchars($n['title']) ?>" loading="lazy" decoding="async">
         <div class="card-body">
           <span class="tag"><?= htmlspecialchars($n['category'] ?: hug_t('category.ข่าวสาร')) ?></span>
           <h3><?= htmlspecialchars($n['title']) ?></h3>
@@ -97,7 +102,9 @@ $heroImg = '/assets/images/hero-care.jpg';
     <h2><?= hug_t('home.cta_title') ?></h2>
     <p><?= hug_t('home.cta_lead') ?></p>
     <div class="hero-cta" style="justify-content:center">
-      <a class="btn btn-green btn-lg" href="tel:0430000000"><?= hug_t('home.cta_call') ?></a>
+      <a class="btn btn-green btn-lg" href="tel:<?= htmlspecialchars($primaryPhoneTel) ?>">
+        <?= hug_t('footer.phone_prefix') ?> <?= htmlspecialchars($site['contact_phone']) ?>
+      </a>
       <a class="btn btn-ghost btn-lg" href="contact.php"><?= hug_t('home.cta_form') ?></a>
     </div>
   </div>

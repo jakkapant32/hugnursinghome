@@ -1,7 +1,7 @@
 <?php
 return [
-    'site.brand_name' => 'ฮักเนอร์สซิ่งโฮม',
-    'site.brand_sub' => 'HUG NURSING HOME',
+    'site.brand_name' => 'ฮักเนอร์ซิ่งโฮม',
+    'site.brand_sub' => 'ศูนย์ดูแลผู้สูงอายุขอนแก่น',
     'nav.home' => 'หน้าแรก',
     'nav.about' => 'เกี่ยวกับเรา',
     'nav.services' => 'บริการของเรา',
@@ -56,7 +56,7 @@ return [
     'home.news_all' => 'ดูข่าวทั้งหมด',
     'home.cta_title' => 'อยากให้เราดูแลคนที่คุณรักใช่ไหม',
     'home.cta_lead' => 'นัดเข้าชมสถานที่ได้ทุกวัน เวลา 09.00–17.00 น. หรือโทรสอบถามค่าบริการและห้องว่างได้ทันที',
-    'home.cta_call' => 'โทร 043-000-000',
+    'home.cta_call' => 'โทรสอบถาม',
     'home.cta_form' => 'กรอกแบบฟอร์มนัดเยี่ยมชม',
     'service.ดูแลสุขภาพ.title' => 'ดูแลสุขภาพ',
     'service.ดูแลสุขภาพ.desc' => 'ตรวจวัดสัญญาณชีพ วัดความดัน และติดตามอาการทุกวันโดยพยาบาลวิชาชีพ',
@@ -111,5 +111,8 @@ return [
     'contact.email' => 'อีเมล',
     'contact.line' => 'Line Official',
     'contact.line_hint' => 'แตะไอคอนเพื่อเพิ่มเพื่อนหรือแชทกับเรา',
+    'contact.facebook' => 'Facebook',
+    'contact.tiktok' => 'TikTok',
+    'contact.maps' => 'เปิดใน Google Maps',
     'contact.submit' => 'ส่งข้อความ',
 ];

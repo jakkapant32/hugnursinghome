@@ -1,6 +1,13 @@
 <?php
 require_once __DIR__ . '/i18n.php';
 require_once __DIR__ . '/icons.php';
+require_once __DIR__ . '/site_logo.php';
+require_once __DIR__ . '/site_settings.php';
+if (!isset($pdo)) {
+    require_once __DIR__ . '/db.php';
+}
+$siteBrand = hug_load_site_settings($pdo);
+$cssVer = (string) filemtime(__DIR__ . '/../assets/css/style.css');
 $active_page = $active_page ?? '';
 if (!empty($page_title_key)) {
     $page_title = hug_t($page_title_key);
@@ -16,7 +23,7 @@ $lang = hug_current_lang();
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=<?= htmlspecialchars($cssVer) ?>">
 <script>
 (function(){
   var t=localStorage.getItem('hug-theme');
@@ -34,8 +41,11 @@ $lang = hug_current_lang();
 <header class="site-header">
   <nav class="nav container">
     <a href="index.php" class="brand">
-      <span class="mark logo-mark"><?= hug_icon('heart', 22) ?></span>
-      <span class="brand-text"><?= hug_t('site.brand_name') ?><small><?= hug_t('site.brand_sub') ?></small></span>
+      <?= hug_logo_tag(76, 'mark logo-mark site-logo-header') ?>
+      <span class="brand-text">
+        <?= htmlspecialchars($siteBrand['site_name']) ?>
+        <small><?= hug_current_lang() === 'en' ? hug_t('site.brand_sub') : htmlspecialchars($siteBrand['footer_description']) ?></small>
+      </span>
     </a>
     <button type="button" class="nav-toggle" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="site-nav-links"><?= hug_icon('menu', 24) ?></button>
     <ul class="nav-links" id="site-nav-links">

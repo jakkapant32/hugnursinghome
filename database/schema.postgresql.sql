@@ -129,12 +129,16 @@ CREATE TABLE IF NOT EXISTS site_settings (
 );
 
 INSERT INTO site_settings (setting_key, setting_value) VALUES
-  ('site_name', 'ฮักเนอร์สซิ่งโฮม'),
-  ('footer_description', 'ศูนย์ดูแลผู้สูงอายุที่เชื่อว่าการดูแลที่ดีเริ่มจากความเข้าใจ ให้เราดูแลท่านเหมือนคนในครอบครัว'),
-  ('contact_address', '123 ถนนมิตรภาพ ต.ในเมือง อ.เมือง จ.ขอนแก่น 40000'),
-  ('contact_address_detail', '123 ถนนมิตรภาพ ตำบลในเมือง อำเภอเมือง จังหวัดขอนแก่น 40000'),
-  ('contact_phone', '043-000-000'),
-  ('contact_email', 'info@hugnursinghome.com'),
-  ('contact_hours', 'เปิดทุกวัน 09.00–17.00 น.'),
-  ('line_url', 'https://line.me/ti/p/Zy3CrIzqwV')
+  ('site_name', 'ฮักเนอร์ซิ่งโฮม'),
+  ('footer_description', 'ศูนย์ดูแลผู้สูงอายุขอนแก่น'),
+  ('contact_address', '973 บ้านโนนม่วง ซ.ตาต่วน ต.ศิลา อ.เมือง จ.ขอนแก่น'),
+  ('contact_address_detail', '973 บ้านโนนม่วง ซ.ตาต่วน ต.ศิลา อ.เมือง จ.ขอนแก่น'),
+  ('contact_phone', '081-514-1522'),
+  ('contact_phone_2', '089-698-7834'),
+  ('contact_email', ''),
+  ('contact_hours', 'ติดต่อสอบถามได้ตามเบอร์โทรด้านล่าง'),
+  ('line_url', 'https://lin.ee/s3FSTNw'),
+  ('maps_url', 'https://www.google.com/maps?cid=9342446539320825075'),
+  ('facebook_url', 'https://www.facebook.com/hugnursinghome'),
+  ('tiktok_url', 'https://www.tiktok.com/@hug.nursing.home')
 ON CONFLICT (setting_key) DO NOTHING;

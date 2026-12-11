@@ -1,7 +1,7 @@
 <?php
 return [
     'site.brand_name' => 'Hug Nursing Home',
-    'site.brand_sub' => 'HUG NURSING HOME',
+    'site.brand_sub' => 'Elder care center, Khon Kaen',
     'nav.home' => 'Home',
     'nav.about' => 'About',
     'nav.services' => 'Services',
@@ -56,7 +56,7 @@ return [
     'home.news_all' => 'View all news',
     'home.cta_title' => 'Want us to care for someone you love?',
     'home.cta_lead' => 'Visit us daily 9:00–17:00, or call to ask about fees and room availability.',
-    'home.cta_call' => 'Call 043-000-000',
+    'home.cta_call' => 'Call us',
     'home.cta_form' => 'Book a visit online',
     'service.ดูแลสุขภาพ.title' => 'Health care',
     'service.ดูแลสุขภาพ.desc' => 'Daily vital signs, blood pressure checks, and symptom monitoring by professional nurses.',
@@ -111,5 +111,8 @@ return [
     'contact.email' => 'Email',
     'contact.line' => 'Line Official',
     'contact.line_hint' => 'Tap the icon to add us or chat on Line',
+    'contact.facebook' => 'Facebook',
+    'contact.tiktok' => 'TikTok',
+    'contact.maps' => 'Open in Google Maps',
     'contact.submit' => 'Send message',
 ];

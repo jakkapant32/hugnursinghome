@@ -36,6 +36,9 @@ require_once __DIR__ . '/../includes/header.php';
 $site = hug_load_site_settings($pdo);
 $lineUrl = $site['line_url'];
 $phoneTel = hug_phone_tel($site['contact_phone']);
+$phone2Tel = hug_phone_tel($site['contact_phone_2'] ?? '');
+$mapsEmbed = hug_maps_embed_url($site['maps_url'] ?? '');
+$mapsLink = $site['maps_url'] ?? '';
 ?>
 
 <section class="section">
@@ -53,12 +56,23 @@ $phoneTel = hug_phone_tel($site['contact_phone']);
         </div>
         <div class="contact-info-item">
           <div class="icon"><?= hug_icon('phone', 20) ?></div>
-          <div><h3><?= hug_t('contact.phone') ?></h3><p><a href="tel:<?= htmlspecialchars($phoneTel) ?>"><?= htmlspecialchars($site['contact_phone']) ?></a> (<?= htmlspecialchars($site['contact_hours']) ?>)</p></div>
+          <div>
+            <h3><?= hug_t('contact.phone') ?></h3>
+            <p>
+              <a href="tel:<?= htmlspecialchars($phoneTel) ?>"><?= htmlspecialchars($site['contact_phone']) ?></a>
+              <?php if (!empty($site['contact_phone_2'])): ?>
+                · <a href="tel:<?= htmlspecialchars($phone2Tel) ?>"><?= htmlspecialchars($site['contact_phone_2']) ?></a>
+              <?php endif; ?>
+            </p>
+            <p style="margin:.35em 0 0;color:var(--ink-soft);font-size:.92rem;"><?= htmlspecialchars($site['contact_hours']) ?></p>
+          </div>
         </div>
+        <?php if (trim($site['contact_email']) !== ''): ?>
         <div class="contact-info-item">
           <div class="icon"><?= hug_icon('mail', 20) ?></div>
           <div><h3><?= hug_t('contact.email') ?></h3><p><a href="mailto:<?= htmlspecialchars($site['contact_email']) ?>"><?= htmlspecialchars($site['contact_email']) ?></a></p></div>
         </div>
+        <?php endif; ?>
         <div class="contact-info-item">
           <a href="<?= htmlspecialchars($lineUrl) ?>" class="line-contact-icon" target="_blank" rel="noopener noreferrer" aria-label="<?= htmlspecialchars(hug_t('contact.line')) ?>">
             <?= hug_line_icon(28) ?>
@@ -72,9 +86,24 @@ $phoneTel = hug_phone_tel($site['contact_phone']);
             </p>
           </div>
         </div>
+        <?php if (!empty($site['facebook_url'])): ?>
+        <div class="contact-info-item">
+          <div class="icon"><?= hug_icon('users', 20) ?></div>
+          <div><h3><?= hug_t('contact.facebook') ?></h3><p><a href="<?= htmlspecialchars($site['facebook_url']) ?>" target="_blank" rel="noopener noreferrer">facebook.com/hugnursinghome</a></p></div>
+        </div>
+        <?php endif; ?>
+        <?php if (!empty($site['tiktok_url'])): ?>
+        <div class="contact-info-item">
+          <div class="icon"><?= hug_icon('news', 20) ?></div>
+          <div><h3><?= hug_t('contact.tiktok') ?></h3><p><a href="<?= htmlspecialchars($site['tiktok_url']) ?>" target="_blank" rel="noopener noreferrer">@hug.nursing.home</a></p></div>
+        </div>
+        <?php endif; ?>
+        <?php if ($mapsLink !== ''): ?>
+        <p style="margin:8px 0 10px;"><a href="<?= htmlspecialchars($mapsLink) ?>" target="_blank" rel="noopener noreferrer"><?= hug_t('contact.maps') ?></a></p>
+        <?php endif; ?>
         <div class="map-frame">
-          <iframe src="https://maps.google.com/maps?q=Khon%20Kaen&t=&z=13&ie=UTF8&iwloc=&output=embed"
-            width="100%" height="100%" style="border:0;" loading="lazy" title="แผนที่ศูนย์ฮักเนอร์สซิ่งโฮม"></iframe>
+          <iframe src="<?= htmlspecialchars($mapsEmbed) ?>"
+            width="100%" height="100%" style="border:0;" loading="lazy" title="<?= htmlspecialchars(hug_t('site.brand_name')) ?>"></iframe>
         </div>
       </div>
 

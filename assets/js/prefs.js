@@ -28,16 +28,46 @@
     return t === 'dark' ? 'dark' : 'light';
   }
 
-  function applyTheme(theme) {
-    localStorage.setItem(THEME_KEY, theme);
-    document.documentElement.setAttribute('data-theme', theme);
+  function updateThemeButton(theme) {
     var btn = document.getElementById('pref-theme');
-    if (btn) {
-      btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
-      btn.title = theme === 'dark'
-        ? btn.getAttribute('data-title-light') || ''
-        : btn.getAttribute('data-title-dark') || '';
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+    btn.title = theme === 'dark'
+      ? btn.getAttribute('data-title-light') || ''
+      : btn.getAttribute('data-title-dark') || '';
+  }
+
+  function themeAnimateFallbackStart() {
+    var root = document.documentElement;
+    root.classList.add('theme-animate');
+    window.clearTimeout(themeAnimateFallbackStart._t);
+    themeAnimateFallbackStart._t = window.setTimeout(function () {
+      root.classList.remove('theme-animate');
+    }, 780);
+  }
+
+  function applyTheme(theme, options) {
+    options = options || {};
+    var animate = options.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function commit() {
+      localStorage.setItem(THEME_KEY, theme);
+      document.documentElement.setAttribute('data-theme', theme);
+      updateThemeButton(theme);
     }
+
+    if (!animate) {
+      commit();
+      return;
+    }
+
+    if (typeof document.startViewTransition === 'function') {
+      document.startViewTransition(commit);
+      return;
+    }
+
+    themeAnimateFallbackStart();
+    commit();
   }
 
   function stepZoom(delta) {
@@ -49,7 +79,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    applyTheme(readTheme());
+    applyTheme(readTheme(), { animate: false });
     var initialZoom = readZoom();
     applyZoom(initialZoom);
     var label = document.getElementById('pref-zoom-label');
@@ -60,7 +90,7 @@
     var themeBtn = document.getElementById('pref-theme');
     if (themeBtn) {
       themeBtn.addEventListener('click', function () {
-        applyTheme(readTheme() === 'dark' ? 'light' : 'dark');
+        applyTheme(readTheme() === 'dark' ? 'light' : 'dark', { animate: true });
       });
     }
     var outBtn = document.getElementById('pref-zoom-out');

@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/icons.php';
+require_once __DIR__ . '/site_logo.php';
 $active = $active ?? '';
 $isAdmin = (($_SESSION['role'] ?? '') === 'admin');
 $navItems = require __DIR__ . '/admin_nav.php';
@@ -7,8 +8,8 @@ $navItems = require __DIR__ . '/admin_nav.php';
 <div class="admin-sidebar-backdrop" id="admin-sidebar-backdrop" aria-hidden="true" hidden></div>
 <aside class="admin-sidebar" id="admin-sidebar">
   <div class="admin-brand">
-    <span class="mark"><?= hug_icon('heart', 20) ?></span>
-    Hug Nursing Home
+    <?= hug_logo_tag(36, 'mark site-logo-admin') ?>
+    <span class="admin-brand-text">Hug Nursing Home</span>
   </div>
   <ul class="admin-nav">
     <?php foreach ($navItems as [$key, $href, $icon, $label, $adminOnly]): ?>

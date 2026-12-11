@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/content_i18n.php';
+require_once __DIR__ . '/../includes/news_cover.php';
 
 $detailId = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 $article = null;
@@ -19,7 +20,7 @@ if ($article) {
     $page_title = $article['title'];
     $active_page = 'news';
     require_once __DIR__ . '/../includes/header.php';
-    $cover = $article['cover_image'] ?: '/assets/images/news-placeholder.jpg';
+    $cover = hug_news_cover_src($article['cover_image'] ?? '', $article['title'] ?? '');
     $catLabel = $article['event_date']
         ? hug_format_display_date($article['event_date'])
         : htmlspecialchars($article['category']);
@@ -62,7 +63,8 @@ require_once __DIR__ . '/../includes/header.php';
       <?php foreach ($news as $n): ?>
       <?php $n = hug_localize_news_card($n); ?>
       <a class="card" href="news.php?id=<?= (int)$n['news_id'] ?>" style="text-decoration:none;color:inherit;">
-        <img src="<?= htmlspecialchars($n['cover_image'] ?: '/assets/images/news-placeholder.jpg') ?>" alt="<?= htmlspecialchars($n['title']) ?>">
+        <img src="<?= htmlspecialchars(hug_news_cover_src($n['cover_image'] ?? '', $n['title'] ?? '')) ?>"
+             alt="<?= htmlspecialchars($n['title']) ?>" loading="lazy" decoding="async">
         <div class="card-body">
           <span class="date"><?= $n['event_date'] ? hug_format_display_date($n['event_date']) : htmlspecialchars($n['category']) ?></span>
           <h3><?= htmlspecialchars($n['title']) ?></h3>
