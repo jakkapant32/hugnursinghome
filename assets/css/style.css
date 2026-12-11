@@ -108,7 +108,9 @@ img { max-width: 100%; display: block; }
   align-items: center;
   gap: 28px;
   height: 72px;
-  padding: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  /* คง padding ซ้าย–ขวาจาก .container */
 }
 
 .brand {
@@ -748,7 +750,18 @@ section.section { padding: 72px 0; }
 @media (max-width: 760px) {
   .container,
   .wrap {
-    padding: 0 16px;
+    padding-left: max(18px, env(safe-area-inset-left));
+    padding-right: max(18px, env(safe-area-inset-right));
+  }
+
+  .hero > .container {
+    margin-left: 0;
+    padding-left: max(18px, env(safe-area-inset-left));
+    padding-right: max(18px, env(safe-area-inset-right));
+  }
+
+  .hero-inner {
+    padding: 40px 0;
   }
 
   .section,
@@ -772,7 +785,10 @@ section.section { padding: 72px 0; }
     gap: 10px 8px;
     height: auto;
     min-height: 64px;
-    padding: 10px 0;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-left: max(18px, env(safe-area-inset-left));
+    padding-right: max(18px, env(safe-area-inset-right));
   }
 
   .brand {
